@@ -1,0 +1,81 @@
+.spacer {
+    flex: 1 1 auto;
+}
+
+mat-toolbar {
+    // 1. Posicionamiento: Usamos left y right para los márgenes laterales
+    position: fixed;
+    top: 20px;
+    left: 40px;
+    right: 40px;
+    width: auto;
+    margin: 0;
+
+    height: 64px;
+    border-radius: 30px;
+    z-index: 1000;
+
+
+
+    // 3. Aplicamos el gradiente y el efecto vidrio
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    // 4. Otros detalles
+    color: var(--text-main);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 0 30px !important;
+
+    // --- AJUSTES RESPONSIVOS ---
+    @media (max-width: 768px) {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        height: 56px;
+        padding: 0 15px !important;
+        border-radius: 20px;
+
+        span {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+    }
+}
+
+
+// Usamos .mat-mdc-button para ser más específicos
+.mat-mdc-button {
+    color: var(--text-main) !important;
+    margin: 0 5px; // Espacio entre botones
+    border-radius: 25px !important; // Bordes bien redondeados
+    transition: all 0.3s ease !important;
+
+    // Forzamos el color del "óvalo" (hover)
+    // He puesto un blanco con mucha opacidad para que resalte sobre el gradiente oscuro
+    --mat-button-state-layer-color: white !important;
+    --mat-button-hover-state-layer-opacity: 0.25 !important;
+
+    // Si prefieres el color que tenías pero que se note:
+    &:hover {
+        background-color: rgba(255, 255, 255, 0.2) !important; // Un brillo blanco suave
+        transform: translateY(-2px); // Pequeño efecto de levantamiento
+    }
+
+    // --- AJUSTES RESPONSIVOS ---
+    @media (max-width: 768px) {
+        margin: 0 2px;
+        min-width: 60px !important;
+        font-size: 0.75rem;
+        padding: 0 8px !important;
+    }
+
+    @media (max-width: 480px) {
+        min-width: 45px !important;
+        font-size: 0.7rem;
+
+        // Ocultamos el texto en pantallas muy pequeñas para dejar solo los iconos (opcional)
+        // Pero como no tenemos iconos en los botones comunes, solo reducimos al máximo
+    }
+}

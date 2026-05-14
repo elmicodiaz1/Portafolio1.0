@@ -1,0 +1,66 @@
+.hero-container {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: var(--hero-bg);
+    padding: 120px 20px 40px 20px;
+    transition: background 0.3s ease;
+
+    @media (max-width: 768px) {
+        padding-top: 100px;
+    }
+}
+
+.hero-content {
+    max-width: 800px;
+
+    h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        color: var(--text-main);
+        line-height: 1.2;
+        transition: color 0.3s ease;
+
+        @media (max-width: 768px) {
+            font-size: 2.2rem;
+        }
+
+        .highlight {
+            color: #3f51b5;
+        }
+    }
+
+    p {
+        font-size: 1.25rem;
+        color: #5d6d7e;
+        margin-bottom: 40px;
+
+        @media (max-width: 768px) {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+    }
+
+    .cta-container {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap; // Para que los botones no se amontonen en pantallas muy delgadas
+    }
+}
+
+// En hero.scss, al final del componente:
+.hero-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    background: linear-gradient(to bottom, transparent, var(--mat-sys-surface));
+    pointer-events: none;
+}

@@ -1,0 +1,11 @@
+<section class="skills-section">
+    <h2 class="section-title" data-aos="fade-right">Tecnologías que <span class="highlight">manejo</span></h2>
+    <div class="skills-grid" data-aos="fade-left">
+        <div class="skill-item" *ngFor="let tech of techs" [style.--brand-color]="tech.color">
+            <svg viewBox="0 0 24 24">
+                <path [attr.d]="tech.svg" />
+            </svg>
+            <span>{{ tech.name }}</span>
+        </div>
+    </div>
+</section>
